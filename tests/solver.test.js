@@ -534,7 +534,7 @@ test('EA numeric position IDs normalize to readable position names (18->CAM, 25-
   assert.strictEqual(S.normalizePosition(25), 'ST');
   assert.strictEqual(S.normalizePosition(-1), '');
   const p = mkCard({ id: 'np1', rating: 89, pos: 18, positions: [18, 25] });
-  assert.deepStrictEqual(S.getPositions(p), ['CAM', 'ST']);
+  assert.deepStrictEqual(Array.from(S.getPositions(p)), ['CAM', 'ST']);
 });
 
 test('Event Shield v3 blocks promo cards detected via rarityId even when rareflag is missing', () => {
